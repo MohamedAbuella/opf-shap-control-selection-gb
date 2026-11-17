@@ -37,6 +37,42 @@ cd opf-shap-control-selection-gb
 pip install pandapower numpy scipy scikit-learn shap
 python opf_study.py
 ```
+
+This writes `results.json` and `dashboard.html`. Rename `dashboard.html` to `index.html` to publish it. Random seeds are fixed, so results are reproducible; small numerical differences can appear between library versions.
+
+## Methodology
+
+- **Network:** GB reduced system (29-bus, 86-branch, 66-generator model via `pandapower.networks.GBreducednetwork`).
+- **Control variables (93):** 64 generator real powers, 24 generator bus voltages, and 5 shunt VAR banks (`Qsh8`, `Qsh9`, `Qsh13`, `Qsh14`, `Qsh24`).
+- **SHAP ranking:** 1,024 Sobol samples of all controls are evaluated with an AC power flow (violation index and generation cost). A gradient-boosting surrogate is trained for each outcome and TreeSHAP gives per-control contributions. Importance is the mean |SHAP|; the combined score averages the violation and cost shares.
+- **OPF solver:** SLSQP minimises generation cost subject to bus voltage (0.90–1.10 pu), line rating, generator Q and slack P limits, with only the selected controls free. The start point has generator voltages at 1.0 pu, which creates the initial violations.
+- **Compared selections:** SHAP top-k, voltage sensitivity top-k (finite differences at the start point), cost-augmented sensitivity top-k, random-k and all 93 controls, at three load levels.
+
+### Experiments
+
+1. **Free selection:** every method picks its top-k (k = 8, 16, 24) from all 93 controls.
+2. **Voltage and reactive controls only:** all 64 generator real powers are always free for every method, and the methods compete only on which k (4, 8, 12) voltage and reactive controls to add. This removes the advantage of ranking the generator powers.
+3. **Cost-augmented sensitivity:** the sensitivity ranking adds an equally weighted cost term (|Δcost/Δu|), so both voltage and cost are accounted for. It runs as an extra method in experiments 1 and 2.
+
+## Notes and limitations
+
+- SHAP explains the surrogate, not the OPF directly; check the surrogate R² shown in the dashboard.
+- SLSQP is capped at 40 iterations, so some larger sets stop before full convergence.
+- Each configuration is solved once with fixed seeds, and each random set is a single draw.
+- SHAP importance is global over the sampled range, while sensitivity is local to the start point.
+
+## Relation to the preprint
+
+Numbers and test system differ from the preprint. This version applies the framework to the 29-bus GB reduced transmission network instead of the IEEE 30-bus system, uses SHAP instead of sensitivity analysis for selection, SLSQP instead of PSO, and scaled load scenarios (1.0×, 1.1×, 1.2×).
+
+## Citation
+
+If you use the underlying approach, please cite the preprint:
+
+M. Abuella and C. J. Hatziadoniu, "Selection of Most Effective Control Variables for  
+Solving Optimal Power Flow Using Sensitivity Analysis in Particle Swarm Algorithm,"  
+[arXiv:1601.04150](https://arxiv.org/abs/1601.04150), 2016.
+
 ## License
 
 Released under the MIT License.
