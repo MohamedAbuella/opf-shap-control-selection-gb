@@ -67,7 +67,7 @@ Numbers and test system differ from the preprint. This version applies the frame
 
 ## Citation
 
-The preprint cited below serves as the foundational idea paper upon which this work is built and extended. If you build upon this GNN-SHAP framework or dataset, please cite the original methodology:
+The preprint cited below serves as the foundational idea paper upon which this work is built and extended. If you build upon this framework or dataset, please cite the original methodology:
 
 M. Abuella and C. J. Hatziadoniu, "Selection of Most Effective Control Variables for  
 Solving Optimal Power Flow Using Sensitivity Analysis in Particle Swarm Algorithm,"  
