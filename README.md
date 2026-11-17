@@ -36,3 +36,7 @@ git clone [https://github.com/MohamedAbuella/opf-shap-control-selection-gb.git](
 cd opf-shap-control-selection-gb
 pip install pandapower numpy scipy scikit-learn shap
 python opf_study.py
+```
+## License
+
+Released under the MIT License.
