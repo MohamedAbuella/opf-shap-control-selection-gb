@@ -44,7 +44,7 @@ This writes `results.json` and `dashboard.html`. Rename `dashboard.html` to `ind
 
 - **Network:** GB reduced system (29-bus, 86-branch, 66-generator model via `pandapower.networks.GBreducednetwork`).
 - **Control variables (93):** 64 generator real powers, 24 generator bus voltages, and 5 shunt VAR banks (`Qsh8`, `Qsh9`, `Qsh13`, `Qsh14`, `Qsh24`).
-- **SHAP ranking:** 1,024 Sobol samples of all controls are evaluated with an AC power flow (violation index and generation cost). A gradient-boosting surrogate is trained for each outcome and TreeSHAP gives per-control contributions. Importance is the mean |SHAP|; the combined score averages the violation and cost shares.
+- **SHAP ranking:** Sobol samples of all controls are evaluated with an AC power flow (violation index and generation cost). A gradient-boosting surrogate is trained for each outcome and TreeSHAP gives per-control contributions. Importance is the mean |SHAP|; the combined score averages the violation and cost shares.
 - **OPF solver:** SLSQP minimises generation cost subject to bus voltage (0.90–1.10 pu), line rating, generator Q and slack P limits, with only the selected controls free. The start point has generator voltages at 1.0 pu, which creates the initial violations.
 - **Compared selections:** SHAP top-k, voltage sensitivity top-k (finite differences at the start point), cost-augmented sensitivity top-k, random-k and all 93 controls, at three load levels.
 
