@@ -15,7 +15,7 @@ An OPF has many control variables (generator powers and voltages, shunt VAR bank
 
 ## Dashboard
 
-A load-level switch (56,325.9, 61,958.4 and 67,591.0 MW — corresponding to 1.0×, 1.1×, and 1.2× scaling) and an experiment switch sit above the tabs.
+A load-level switch ((56.3, 62.0, and 67.6 GW — corresponding to 1.0×, 1.1×, and 1.2× scaling) and an experiment switch sit above the tabs.
 
 - **Overview:** an auto-written finding, the voltage profile before and after, and cost by control set.
 - **SHAP importance:** mean |SHAP| share per control (combined, violation or cost target) and a SHAP summary plot.
